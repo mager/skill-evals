@@ -1,0 +1,15 @@
+# Local plugin settings
+.claude/*.local.md
+
+# Python
+__pycache__/
+*.pyc
+
+# Eval working files (traces, labels, reports generated during a run)
+*.eval-tmp/
+traces/
+labels.csv
+labels.*.csv
+
+# OS
+.DS_Store

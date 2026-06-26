@@ -1,0 +1,14 @@
+{
+  "name": "skill-evals",
+  "version": "0.1.0",
+  "description": "Evaluate the Claude Code skills and agents you build. Find what's actually breaking with error analysis, then grade subjective quality with an LLM judge you've validated against human labels.",
+  "author": {
+    "name": "Andrew Mager",
+    "email": "andrew.mager@gmail.com",
+    "url": "https://mager.co"
+  },
+  "homepage": "https://mager.co",
+  "repository": "https://github.com/mager/skill-evals",
+  "license": "MIT",
+  "keywords": ["evals", "evaluation", "llm-as-judge", "skills", "agents", "testing", "error-analysis"]
+}
