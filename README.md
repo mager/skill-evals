@@ -13,7 +13,8 @@ Built for anyone shipping Claude Code skills/agents (and happily dogfooded on re
 3. **Grade the subjective failures with an LLM judge** — validated against human labels so it isn't a rubber stamp → `build-judge`
 4. **Generate a grounded eval set** when you have no traffic yet → `synth-data`
 5. **Measure capability vs reliability honestly** → `passk`
-6. **Run the whole suite and get a report** → `eval-runner` (agent)
+6. **Prove the skill earns its context window** — with/without A/B eval → `skill-lift`
+7. **Run the whole suite and get a report** → `eval-runner` (agent)
 
 ## Skills
 
@@ -50,6 +51,16 @@ Measure capability versus reliability the right way. **pass@k** (at least one of
 python3 skills/passk/scripts/passk.py results.csv     # sweeps k = 1,2,5,10
 ```
 
+### `skill-lift`
+Measure whether a SKILL.md actually lifts agent performance. Runs the same task set under two conditions — with and without the skill loaded, same model, same grader — and computes the pass-rate delta. Flags tasks where the skill made things worse (regressions), which are usually the most actionable finding. Supports version A/B comparison (`--baseline v1 --treatment v2`) and aggregated or per-run input formats.
+
+**Triggers:** "measure skill lift", "does my skill help", "with/without eval", "A/B test my skill", "skill lift", "benchmark my skill", "does the skill earn its context window".
+
+```bash
+python3 skills/skill-lift/scripts/lift.py results.csv
+python3 skills/skill-lift/scripts/lift.py results.csv --baseline v1 --treatment v2
+```
+
 ## Agents
 
 ### `eval-runner`
@@ -67,11 +78,12 @@ claude --plugin-dir /path/to/skill-evals
 
 Then just talk to it — the skills auto-trigger on the phrases above, or invoke explicitly via `/skill-evals:error-analysis`, `/skill-evals:add-assertions`, `/skill-evals:build-judge`, `/skill-evals:synth-data`, `/skill-evals:passk`. The `eval-runner` agent runs the whole suite.
 
-## Roadmap (post-0.2)
+## Roadmap (post-0.3)
 
 - `ci-gating` — regression datasets and deploy gates as a first-class skill
-- outcome / environment-state grading helpers (diff the world, not the transcript)
-- contamination-resistant eval scaffolding (date-stamped tasks)
+- `outcome-evals` — environment-state grading helpers (diff the world, not the transcript)
+- `trajectory-evals` — tool-call path checking (deterministic match + LLM-judge-of-trajectory)
+- `contamination-resistant` — date-stamped tasks to separate memorization from reasoning
 
 ## License
 

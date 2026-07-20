@@ -1,6 +1,6 @@
 {
   "name": "skill-evals",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Evaluate the Claude Code skills and agents you build. Find what's actually breaking with error analysis, then grade subjective quality with an LLM judge you've validated against human labels.",
   "author": {
     "name": "Andrew Mager",
